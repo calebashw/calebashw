@@ -47,13 +47,13 @@ function App() {
               Caleb Ash
             </h1>
             <p className="text-xl md:text-2xl font-light mb-8 opacity-90 animate-slide-up">
-              Software Developer & Student
+              Software Developer & Student @ Dartmouth College
             </p>
             
             {/* Navigation and Dark Mode Toggle */}
             <div className="flex justify-center items-center space-x-8 mb-8">
               <nav className="flex space-x-8">
-                {['About', 'Projects', 'Coursework', 'Contact'].map((item) => (
+                {['About', 'Timeline', 'Projects', 'Coursework', 'Contact'].map((item) => (
                   <a
                     key={item}
                     href={`#${item.toLowerCase()}`}
@@ -112,8 +112,49 @@ function App() {
           </div>
         </section>
 
+        {/* Timeline Section */}
+        <section id="timeline" className="py-20 bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+          <div className="max-w-6xl mx-auto px-4">
+            <div className="text-center mb-16">
+              <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">Timeline</h2>
+              <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mx-auto rounded-full"></div>
+            </div>
+
+            <div className="relative">
+              {/* Horizontal line */}
+              <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-0.5 bg-gray-200 dark:bg-gray-700"></div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
+                {[ 
+                  { date: '2022', text: 'Began CS journey at Dartmouth; built foundational projects and joined tech clubs.' },
+                  { date: '2023', text: 'Dove deeper into software design and full‑stack; shipped multiple class projects.' },
+                  { date: '2024', text: 'Expanded into applied ML and systems; led team builds and refined DevOps skills.' },
+                  { date: 'Present', text: 'SWE Intern at the Chicago Blackhawks; focusing on full‑stack and product impact.' },
+                ].map((item, idx) => (
+                  <div key={idx} className="relative flex flex-col items-center">
+                    {/* Date (top) */}
+                    <div className="mb-6 text-sm font-semibold text-gray-700 dark:text-gray-300">
+                      {item.date}
+                    </div>
+
+                    {/* Dot on the line */}
+                    <div className="relative">
+                      <span className="block w-3 h-3 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 ring-4 ring-white dark:ring-gray-900"></span>
+                    </div>
+
+                    {/* Text (bottom) */}
+                    <p className="mt-6 text-center text-gray-700 dark:text-gray-300 leading-relaxed">
+                      {item.text}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Projects Section */}
-        <section id="projects" className="py-20 bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+        <section id="projects" className="py-20 bg-white dark:bg-gray-800 transition-colors duration-300">
           <div className="max-w-6xl mx-auto px-4">
             <div className="text-center mb-16">
               <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">Projects</h2>
@@ -212,7 +253,7 @@ function App() {
         </section>
 
         {/* Coursework Section */}
-        <section id="coursework" className="py-20 bg-white dark:bg-gray-800 transition-colors duration-300">
+        <section id="coursework" className="py-20 bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
           <div className="max-w-4xl mx-auto px-4">
             <div className="text-center mb-16">
               <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">Coursework</h2>
